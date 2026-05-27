@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GrowthWish.ai</title>
+
+  <!-- Cinematic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+      font-family:'Montserrat', sans-serif;
+    }
+
+    /* Background Glow */
+
+    .bg-glow1,
+    .bg-glow2{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:-1;
+      opacity:0.25;
+    }
+
+    .bg-glow1{
+      width:400px;
+      height:400px;
+      background:#ff0080;
+      top:-100px;
+      left:-100px;
+    }
+
+    .bg-glow2{
+      width:400px;
+      height:400px;
+      background:#ff7b00;
+      bottom:-100px;
+      right:-100px;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .brand{
+      font-size:6rem;
+      font-family:'Cinzel', serif;
+      font-weight:900;
+      letter-spacing:8px;
+      background:linear-gradient(to right,#ff0080,#ff7b00,#ffffff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-transform:uppercase;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .brand span{
+      color:#fff;
+    }
+
+    .tagline{
+      margin-top:20px;
+      color:#aaa;
+      font-size:1.2rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      animation:fadeUp 1.6s ease;
+    }
+
+    .hero-text{
+      max-width:800px;
+      margin-top:35px;
+      line-height:1.9;
+      color:#ddd;
+      font-size:1.05rem;
+      animation:fadeUp 2s ease;
+    }
+
+    .btns{
+      margin-top:40px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+      animation:fadeUp 2.3s ease;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.4s;
+      border:none;
+      cursor:pointer;
+      letter-spacing:1px;
+      font-size:0.95rem;
+    }
+
+    .primary{
+      background:linear-gradient(to right,#ff0080,#ff7b00);
+      color:#fff;
+    }
+
+    .primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(255,0,128,0.5);
+    }
+
+    .secondary{
+      background:#111;
+      color:#fff;
+      border:1px solid #333;
+    }
+
+    .secondary:hover{
+      border-color:#ff7b00;
+      transform:translateY(-5px);
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:60px;
+      font-family:'Cinzel', serif;
+      background:linear-gradient(to right,#ff0080,#ff7b00);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:3px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(8px);
+      border-radius:25px;
+      padding:35px;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:120%;
+      height:120%;
+      background:linear-gradient(45deg,transparent,#ff008020,transparent);
+      top:-100%;
+      left:-100%;
+      transition:0.7s;
+    }
+
+    .card:hover::before{
+      top:100%;
+      left:100%;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#ff0080;
+      box-shadow:0 0 30px rgba(255,0,128,0.15);
+    }
+
+    .card h3{
+      font-size:1.5rem;
+      margin-bottom:20px;
+      color:#fff;
+    }
+
+    .price{
+      font-size:2.3rem;
+      margin-bottom:25px;
+      font-weight:700;
+      background:linear-gradient(to right,#ff0080,#ff7b00);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .card ul{
+      list-style:none;
+      line-height:2.1;
+      color:#bbb;
+    }
+
+    .growth-box{
+      background:linear-gradient(135deg,#111,#1b1b1b);
+      padding:70px;
+      border-radius:35px;
+      text-align:center;
+      border:1px solid #222;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .growth-box::after{
+      content:'';
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:#ff0080;
+      filter:blur(120px);
+      opacity:0.2;
+      top:-100px;
+      right:-100px;
+    }
+
+    .growth-box h2{
+      font-size:3rem;
+      margin-bottom:25px;
+      font-family:'Cinzel', serif;
+    }
+
+    .growth-box p{
+      color:#ccc;
+      line-height:1.9;
+      max-width:800px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    footer{
+      text-align:center;
+      padding:35px;
+      color:#777;
+      border-top:1px solid #111;
+      letter-spacing:2px;
+    }
+
+    /* Popup */
+
+    .popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:#111;
+      width:90%;
+      max-width:420px;
+      padding:40px;
+      border-radius:30px;
+      text-align:center;
+      z-index:9999;
+      border:1px solid #333;
+      display:none;
+      animation:popupAnim 0.5s ease;
+      box-shadow:0 0 50px rgba(255,0,128,0.25);
+    }
+
+    .popup h2{
+      font-family:'Cinzel', serif;
+      margin-bottom:20px;
+      font-size:2rem;
+      background:linear-gradient(to right,#ff0080,#ff7b00);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .popup p{
+      color:#ccc;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    @keyframes popupAnim{
+      from{
+        opacity:0;
+        transform:translate(-50%,-40%);
+      }
+      to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .brand{
+        font-size:3rem;
+        letter-spacing:4px;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+      .growth-box{
+        padding:40px 25px;
+      }
+
+      .growth-box h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-glow1"></div>
+  <div class="bg-glow2"></div>
+
+  <!-- Popup -->
+
+  <div class="popup" id="popup">
+
+    <h2>BOOST ORGANIC GROWTH</h2>
+
+    <p>
+      Premium AI branding, content strategy & audience growth
+      designed for creators, podcasts and modern fan pages.
+    </p>
+
+    <button class="btn primary" onclick="closePopup()">
+      Explore Growth
+    </button>
+
+  </div>
+
+  <!-- Hero -->
+
+  <header>
+
+    <h1 class="brand">
+      GROWTHWISH<span>.AI</span>
+    </h1>
+
+    <p class="tagline">
+      CONTENT • STRATEGY • GROWTH
+    </p>
+
+    <p class="hero-text">
+      Elevate your digital presence with cinematic branding,
+      powerful organic growth strategies and premium podcast publishing.
+      We help creators and businesses dominate attention online.
+    </p>
+
+    <div class="btns">
+
+      <a href="#services" class="btn primary">
+        Explore Services
+      </a>
+
+      <a href="https://wa.me/917009011722" class="btn secondary">
+        DM On WhatsApp
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- Services -->
+
+  <section id="services">
+
+    <h2 class="section-title">
+      PREMIUM SERVICES
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>🎙 Podcast Upload</h3>
+
+        <div class="price">
+          ₹1,299
+        </div>
+
+        <ul>
+          <li>✔ Spotify Publishing</li>
+          <li>✔ Apple Podcasts Setup</li>
+          <li>✔ Premium Branding</li>
+          <li>✔ Professional Presence</li>
+          <li>✔ Fast Delivery</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>📈 Fan Page Growth</h3>
+
+        <div class="price">
+          ₹2,499 / Month
+        </div>
+
+        <ul>
+          <li>✔ Organic Growth Strategy</li>
+          <li>✔ Viral Content Planning</li>
+          <li>✔ Audience Engagement</li>
+          <li>✔ AI Growth Optimization</li>
+          <li>✔ Monthly Management</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>🔥 Growth Branding</h3>
+
+        <div class="price">
+          Custom Plan
+        </div>
+
+        <ul>
+          <li>✔ Personal Brand Identity</li>
+          <li>✔ Cinematic Social Presence</li>
+          <li>✔ Creator Positioning</li>
+          <li>✔ Premium Visual Strategy</li>
+          <li>✔ Exclusive Discounts</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Growth Section -->
+
+  <section>
+
+    <div class="growth-box">
+
+      <h2>
+        GROW WITH PURPOSE
+      </h2>
+
+      <p>
+        GrowthWish.ai combines creativity, branding and smart organic strategies
+        to help creators and businesses build attention, trust and influence online.
+        Your growth journey starts here.
+      </p>
+
+      <a href="https://wa.me/917009011722" class="btn primary">
+        Start Growing
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 GROWTHWISH.AI — PREMIUM DIGITAL GROWTH
+  </footer>
+
+  <script>
+
+    window.onload = () => {
+
+      setTimeout(() => {
+        document.getElementById("popup").style.display = "block";
+      }, 1800);
+
+    }
+
+    function closePopup(){
+      document.getElementById("popup").style.display = "none";
+    }
+
+  </script>
+
+</body>
+</html>
